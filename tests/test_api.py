@@ -154,3 +154,21 @@ def test_other_conversation_cannot_consume_pending_approval(make_client):
     assert decision(client,first,"approve").status_code == 200
     assert decision(client,second,"reject").status_code == 200
     assert pd.read_csv(tools.REFUNDS_PATH)["order_id"].tolist() == ["T-1042"]
+
+
+def test_simultaneous_first_requests_share_one_agent(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from time import sleep
+    from unittest.mock import MagicMock
+    from backend import api
+    def slow_build():
+        sleep(0.03)  # Simulate setup latency so both first requests overlap.
+        return object()
+    build = MagicMock(side_effect=slow_build)
+    monkeypatch.setattr(api,"load_config",lambda:True)
+    monkeypatch.setattr(api,"get_store",lambda:None)
+    monkeypatch.setattr(api,"build_agent",build)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        graphs = list(pool.map(lambda number:api.get_agent(),range(2)))
+    assert graphs[0] is graphs[1]
+    build.assert_called_once()

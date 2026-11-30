@@ -1,6 +1,6 @@
 """FastAPI translates browser requests into the same agent functions used by the CLI."""
 from contextlib import asynccontextmanager
-from functools import lru_cache
+from threading import Lock
 from typing import Literal
 from uuid import UUID, uuid4
 from fastapi import Depends, FastAPI, HTTPException
@@ -31,19 +31,28 @@ class ChatResponse(BaseModel):
     trace_url: str | None = None
 
 
-@lru_cache(maxsize=1)
+# The lock also prevents simultaneous first requests from creating different memories.
+_agent = None
+_agent_lock = Lock()
+
+
 def get_agent():
     """Create one shared agent so its checkpointer remembers browser conversations."""
-    configure_logging()
-    if not load_config():
-        raise HTTPException(503, "Setup incomplete. Check the backend terminal for missing keys or files.")
-    try:
-        get_store()
-        return build_agent()
-    except Exception as error:
-        if isinstance(error, RuntimeError) and str(error) == EMPTY_HANDBOOK:
-            raise HTTPException(503, EMPTY_HANDBOOK) from None
-        raise HTTPException(503, "Service setup failed. Check keys/index; for 429/500, wait and retry.") from None
+    global _agent
+    with _agent_lock:
+        if _agent is not None:
+            return _agent
+        configure_logging()
+        if not load_config():
+            raise HTTPException(503, "Setup incomplete. Check the backend terminal for missing keys or files.")
+        try:
+            get_store()
+            _agent = build_agent()
+            return _agent
+        except Exception as error:
+            if isinstance(error, RuntimeError) and str(error) == EMPTY_HANDBOOK:
+                raise HTTPException(503, EMPTY_HANDBOOK) from None
+            raise HTTPException(503, "Service setup failed. Check keys/index; for 429/500, wait and retry.") from None
 
 
 @asynccontextmanager

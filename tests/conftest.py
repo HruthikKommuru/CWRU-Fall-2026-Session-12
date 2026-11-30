@@ -64,7 +64,7 @@ def offline(monkeypatch, tmp_path):
     monkeypatch.delenv("LANGSMITH_API_KEY", raising=False)
     monkeypatch.setattr(tools, "REFUNDS_PATH", tmp_path / "output/refunds.csv")
     agent._sessions.clear()
-    api.get_agent.cache_clear()
+    monkeypatch.setattr(api, "_agent", None)
     yield
     api.app.dependency_overrides.clear()
     assert not attempts, "A test attempted an unmocked service call"
