@@ -83,8 +83,13 @@ def make_client(monkeypatch):
 
 @pytest.fixture
 def handbook(monkeypatch):
+    class Embeddings:
+        def embed_query(self, query):
+            return [0.1, 0.2]
     class Store:
-        def similarity_search(self, query, k, namespace):
+        embeddings = Embeddings()
+        def similarity_search_by_vector(self, vector, k, namespace):
+            assert vector == [0.1, 0.2]
             assert k == 4 and namespace == "heading-800"
             return [Document(page_content="Check verified return conditions.", metadata={"section": "Policies", "topic": "Returns"})]
     monkeypatch.setattr(tools, "get_store", lambda: Store())

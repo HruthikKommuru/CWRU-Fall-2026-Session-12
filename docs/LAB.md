@@ -24,7 +24,7 @@ When the stove refund card appears, check its order and amount against the verif
 
 Click **View trace in LangSmith**, or open your `trailmix-session-12` project and its **Threads** view. Match the thread ID to the conversation ID at the bottom of the page.
 
-Find the initial **trailmix-chat** run and its **trailmix-resume** run. Expand the traces and locate model calls, `lookup_order`, `search_handbook`, the **handbook_retrieval** chunks and heading citations, the drafting model call, **human_approval**, and the refund result.
+Find the initial **trailmix-chat** run and its **trailmix-resume** run. Expand the traces and locate model calls, `lookup_order`, `search_handbook`, the **handbook_retrieval** chunks and heading citations, its **handbook_query_embedding** model step, the drafting model call, **human_approval**, and the refund result.
 
 Record the child step with the longest duration and its name. Compare the recorded model costs and identify the most expensive run. If cost is unavailable for the configured model, record **cost unavailable** and compare token counts separately; do not treat missing pricing as zero cost. Human waiting time sits between requests, rather than inflating one open request trace.
 

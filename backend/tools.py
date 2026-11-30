@@ -65,11 +65,23 @@ def lookup_order(order_id: str) -> str:
         return "Order lookup unavailable. Check data/orders.csv."
 
 
+@traceable(
+    run_type="embedding", name="handbook_query_embedding",
+    metadata={"ls_provider": "google_genai", "ls_model_name": EMBEDDING_MODEL.replace("google_genai:", "")},
+    process_inputs=lambda data: {"query": data["query"]},
+)
+def embed_question(query: str, store) -> list:
+    """Trace the embedding request, keeping the private store object out of inputs."""
+    return store.embeddings.embed_query(query)
+
+
 @traceable(run_type="retriever", name="handbook_retrieval")
 def retrieve_handbook(query: str) -> list:
     """Trace the actual returned chunks and heading citations as a retriever step."""
     store = get_store()
-    pieces = store.similarity_search(query, k=K, namespace=NAMESPACE)
+    # Make the same query vector explicitly so its model call gets its own trace.
+    vector = embed_question(query, store)
+    pieces = store.similarity_search_by_vector(vector, k=K, namespace=NAMESPACE)
     for piece in pieces:
         label = piece.metadata.get("section", "Front matter")
         if piece.metadata.get("topic"):

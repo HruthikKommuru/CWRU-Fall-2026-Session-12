@@ -68,7 +68,7 @@ Each initial message is named **trailmix-chat**. Each approval request is named 
 
 These are separate traces grouped into one LangSmith **thread**. Keeping a parent trace open while a person waits would add lifecycle code and include human waiting time in its duration. Thread grouping is easier to follow and keeps each request's duration useful. See [LangSmith threads](https://docs.langchain.com/langsmith/threads).
 
-A trace includes model calls, tool inputs and outputs, the drafting chain, and a **handbook_retrieval** retriever step with actual returned chunks and heading citations. The approval decision records the exact order, amount, and approve/reject answer. Click **View trace in LangSmith** beside a reply when a trace URL is available. The root project and your LangSmith account determine who can open the private link; the app does not publish traces.
+A trace includes model calls, tool inputs and outputs, the drafting chain, a **handbook_retrieval** retriever step with actual returned chunks and heading citations, and its **handbook_query_embedding** model step. The approval decision records the exact order, amount, and approve/reject answer. Click **View trace in LangSmith** beside a reply when a trace URL is available. The root project and your LangSmith account determine who can open the private link; the app does not publish traces.
 
 The CLI flushes queued traces before exit. The backend flushes on graceful shutdown. Traces contain chat and tool data; order lookup reads only the allowed support fields. API keys are never passed as trace inputs.
 

@@ -30,13 +30,16 @@ def test_full_trace_and_thread_metadata(make_client,handbook,monkeypatch):
         resumed = api_client.post("/approve",json={"thread_id":result["thread_id"],"decision":"approve","approval_id":result["pending_refund"]["approval_id"]}).json()
     wait_for_all_tracers()
     names = {run["name"] for run in created}
-    assert {"trailmix-chat","trailmix-resume","human_approval","handbook_retrieval","lookup_order","search_handbook","draft_reply","issue_refund"} <= names
+    assert {"trailmix-chat","trailmix-resume","human_approval","handbook_retrieval","handbook_query_embedding","lookup_order","search_handbook","draft_reply","issue_refund"} <= names
     assert any(run["run_type"] == "llm" for run in created)
     for run in created:
         assert run.get("extra",{}).get("metadata",{}).get("thread_id") == result["thread_id"], run["name"]
         assert "session-12" in run.get("tags",[])
     retriever = next(run for run in created if run["name"] == "handbook_retrieval")
     assert retriever["run_type"] == "retriever"
+    embedding = next(run for run in created if run["name"] == "handbook_query_embedding")
+    assert embedding["run_type"] == "embedding"
+    assert "store" not in embedding["inputs"]
     assert any("[Policies > Returns]" in str(run.get("outputs")) for run in updated)
     approval = next(run for run in created if run["name"] == "human_approval")
     assert approval["inputs"] == {"order_id":"T-1042","amount":89,"decision":"approve"}
