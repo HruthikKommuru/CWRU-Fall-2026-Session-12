@@ -1,0 +1,32 @@
+order_id,product,price,status,delivered_date
+T-1001,Ridge 2P Tent,329,delivered,2026-11-06
+T-1002,Summit Stove,89,delivered,2026-11-07
+T-1003,Trail Socks,39,delivered,2026-11-08
+T-1004,Beacon 400 Headlamp,49,delivered,2026-11-09
+T-1005,Ridgeline Hiking Boot,179,delivered,2026-11-10
+T-1006,Alpine 45L Backpack,189,delivered,2026-11-11
+T-1007,Ridgeline Hiking Boot,179,delivered,2026-11-12
+T-1008,Ridge 2P Tent,329,delivered,2026-11-13
+T-1009,Summit Stove,89,processing,
+T-1010,Trail Socks,39,delivered,2026-11-15
+T-1011,Beacon 400 Headlamp,49,delivered,2026-11-16
+T-1012,Ridgeline Hiking Boot,179,delivered,2026-11-17
+T-1013,Alpine 45L Backpack,189,delivered,2026-11-18
+T-1014,Drift 20°F Sleeping Bag,169,delivered,2026-11-19
+T-1015,Ridge 2P Tent,329,shipped,
+T-1016,Summit Stove,89,delivered,2026-11-06
+T-1017,Trail Socks,39,delivered,2026-11-07
+T-1018,Beacon 400 Headlamp,49,delivered,2026-11-08
+T-1019,Ridgeline Hiking Boot,179,delivered,2026-11-09
+T-1020,Alpine 45L Backpack,189,delivered,2026-11-10
+T-1021,Ridge 2P Tent,329,delivered,2026-11-11
+T-1022,Ridge 2P Tent,329,delivered,2026-11-12
+T-1023,Summit Stove,89,delivered,2026-11-13
+T-1024,Trail Socks,39,delivered,2026-11-14
+T-1025,Beacon 400 Headlamp,49,delivered,2026-11-15
+T-1026,Ridgeline Hiking Boot,179,delivered,2026-11-16
+T-1027,Alpine 45L Backpack,189,delivered,2026-11-17
+T-1028,Drift 20°F Sleeping Bag,169,cancelled,
+T-1029,Ridge 2P Tent,329,delivered,2026-11-19
+T-1030,Summit Stove,89,delivered,2026-11-05
+T-1042,Summit Stove,89,delivered,2026-11-13

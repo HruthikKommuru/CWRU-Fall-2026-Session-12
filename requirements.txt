@@ -1,0 +1,14 @@
+langchain==1.4.9
+langchain-google-genai==4.4.3
+langchain-pinecone==0.2.13
+langgraph==1.2.24
+pinecone==7.3.0
+pandas==3.1.1
+python-dotenv==1.2.4
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.28.1
+pytest==9.0.2
+langsmith==0.16.3
+pydantic==2.14.4
+requests==2.34.2
